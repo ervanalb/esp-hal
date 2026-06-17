@@ -118,13 +118,13 @@ impl<'d> USB_FS<'d> {
     }
 
     fn info(&self) -> &'static UsbOtgInfo {
-        #[handler(priority = Priority::max())]
+        #[handler(priority = Priority::min())]
         pub(crate) fn otg_fs_device_interrupt() {
             let state = USB_FS::device_state();
             unsafe { on_interrupt(Otg::from_ptr(USB_FS::PTR.cast_mut().cast::<()>()), &state) }
         }
 
-        #[handler(priority = Priority::max())]
+        #[handler(priority = Priority::min())]
         pub(crate) fn otg_fs_host_interrupt() {
             let state = USB_FS::host_state();
             unsafe { on_host_interrupt(Otg::from_ptr(USB_FS::PTR.cast_mut().cast::<()>()), &state) }
@@ -232,13 +232,13 @@ impl<'d> USB_HS<'d> {
     }
 
     fn info(&self) -> &'static UsbOtgInfo {
-        #[handler(priority = Priority::max())]
+        #[handler(priority = Priority::min())]
         pub(crate) fn otg_hs_device_interrupt() {
             let state = USB_HS::device_state();
             unsafe { on_interrupt(Otg::from_ptr(USB_HS::PTR.cast_mut().cast::<()>()), &state) }
         }
 
-        #[handler(priority = Priority::max())]
+        #[handler(priority = Priority::min())]
         pub(crate) fn otg_hs_host_interrupt() {
             let state = USB_HS::host_state();
             unsafe { on_host_interrupt(Otg::from_ptr(USB_HS::PTR.cast_mut().cast::<()>()), &state) }
